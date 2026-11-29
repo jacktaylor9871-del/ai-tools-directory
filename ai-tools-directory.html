@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI Tools Directory — Popular AI Tools, What They Do, Free or Paid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f3; --surface:#ffffff; --surface2:#eef1ea; --text:#101613; --muted:#5b6b60; --line:#dde3da;
+    --accent:#0f766e; --accent-dark:#0b5e57; --accent-soft:#dff3ef;
+    --free:#15803d; --free-bg:#dcfce7; --paid:#92400e; --paid-bg:#fef3c7; --trial:#6d28d9; --trial-bg:#ede9fe;
+    --chip:#ffffff; --shadow:0 8px 30px rgba(16,22,19,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1210; --surface:#161e1a; --surface2:#1e2a24; --text:#eef4ef; --muted:#9db0a3; --line:#26352d;
+      --accent:#2dd4bf; --accent-dark:#5eead4; --accent-soft:#12332e;
+      --free:#4ade80; --free-bg:#14532d; --paid:#fbbf24; --paid-bg:#451a03; --trial:#c4b5fd; --trial-bg:#2e1065;
+      --chip:#161e1a; --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  a{color:inherit}
+  button,input{min-height:44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  .hero{padding:34px 0 10px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:.98;letter-spacing:-.03em;margin:8px 0 12px;font-weight:800;max-width:760px}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:680px;margin:0}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+  .hero-badge i{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:108px}
+  .stat b{font-size:20px;display:block;line-height:1}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .searchbox{margin:22px 0 6px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:20}
+  .searchbox input{flex:1;border:0;outline:0;background:transparent;font-size:16px;padding:0 12px;color:var(--text);font-family:inherit;min-width:0}
+  .searchbox input::placeholder{color:var(--muted)}
+  .searchbox button{border:0;background:var(--text);color:var(--bg);font-weight:700;padding:0 18px;border-radius:12px;cursor:pointer;font-family:inherit}
+  .quick{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+  .quick button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;font-family:inherit;margin:3px 2px}
+  .filters{margin:22px 0 6px}
+  .filter-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:14px 0 8px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--text)}
+  .pill[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .pill small{opacity:.7;font-weight:600}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
+  .section-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .section-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .featured{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .feat{background:var(--text);color:var(--bg);border-radius:18px;padding:18px;text-decoration:none;display:block}
+  .feat:nth-child(2){background:var(--accent);color:white}
+  .feat:nth-child(3){background:#1e293b;color:#f8fafc}
+  @media (prefers-color-scheme: dark){ .feat:nth-child(3){background:#e8e3d9;color:#1a1a1a} }
+  .feat b{font-size:18px;display:block}
+  .feat p{font-size:13.5px;opacity:.88;margin:6px 0 12px;line-height:1.5}
+  .feat span{font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+  .toolbar h2{margin:0;font-size:22px}
+  #resultCount{color:var(--muted);font-weight:700;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .card-top{display:flex;gap:12px;align-items:flex-start}
+  .avatar{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:0 0 auto}
+  .card h3{margin:0;font-size:17px;line-height:1.2}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{text-decoration:underline}
+  .cat{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .used{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;opacity:.65;margin-bottom:2px}
+  .desc{font-size:14.5px;color:var(--text);margin:0;line-height:1.55}
+  .best{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:8px 10px;line-height:1.45}
+  .best b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;opacity:.75;color:var(--text)}
+  .price-note{font-size:12.5px;color:var(--muted);margin:0}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+  .badge{font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;white-space:nowrap}
+  .badge.free{background:var(--free-bg);color:var(--free)}
+  .badge.paid{background:var(--paid-bg);color:var(--paid)}
+  .badge.trial{background:var(--trial-bg);color:var(--trial)}
+  .visit{display:inline-flex;align-items:center;gap:6px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;white-space:nowrap}
+  .empty{display:none;text-align:center;padding:36px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:18px}
+  .empty b{font-size:18px}
+  .empty p{color:var(--muted)}
+  .empty button{background:var(--text);color:var(--bg);border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 6px}
+  .how div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .how b{display:block;margin-bottom:4px}
+  .how p{margin:0;color:var(--muted);font-size:14px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+  .note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:12px 14px;margin:18px 0}
+  footer{padding:22px 0 36px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:22px}
+  @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .featured{grid-template-columns:1fr} .how{grid-template-columns:1fr} }
+  @media(max-width:560px){ .grid{grid-template-columns:1fr} .searchbox{top:6px} .hero{padding-top:22px} .stat{min-width:calc(33% - 8px);flex:1} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-badge"><i></i> <span id="badgeText">Popular AI tools • Direct links • No searching needed</span></span>
+    <h1>All popular AI tools.<br><span>One page. Direct links.</span></h1>
+    <p class="lead">Find the right AI tool without searching everywhere. Every card tells you in simple English <strong>what the tool is used for</strong>, its category, and whether it is <strong>Free, Paid, or Free trial</strong> — then tap <strong>Visit Tool</strong> to go straight to its official website.</p>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">75</b><span>AI Tools listed</span></div>
+      <div class="stat"><b>9</b><span>Categories</span></div>
+      <div class="stat"><b id="statFree">—</b><span>Tools with Free plan</span></div>
+    </div>
+    <div class="legend" aria-label="Price meaning">
+      <span class="badge free">Free</span><span style="font-size:13px;color:var(--muted);align-self:center">You can use it free (paid plans may add more)</span>
+      <span class="badge trial">Free trial</span><span style="font-size:13px;color:var(--muted);align-self:center">Try free for a short time, then pay</span>
+      <span class="badge paid">Paid</span><span style="font-size:13px;color:var(--muted);align-self:center">You must pay to use it</span>
+    </div>
+
+    <div class="searchbox" role="search">
+      <input id="searchInput" type="search" placeholder="Search a tool or a job — try: video, image, writing, voice, coding…" aria-label="Search AI tools">
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <p class="quick">Quick search:
+      <button data-q="video">Make a video</button>
+      <button data-q="image">Make an image</button>
+      <button data-q="writing">Help with writing</button>
+      <button data-q="voice">Voice &amp; music</button>
+      <button data-q="coding">Coding</button>
+      <button data-q="study">Study help</button>
+    </p>
+  </header>
+
+  <section aria-label="Featured tools">
+    <div class="section-head">
+      <div><h2>Start with these 3</h2><p>The easiest and most used tools for beginners</p></div>
+    </div>
+    <div class="featured">
+      <a class="feat" href="https://chatgpt.com" target="_blank" rel="noopener"><b>ChatGPT — For almost everything</b><p>Use it to ask questions, write text, get ideas, understand photos and get help with coding. Free to start.</p><span>Open ChatGPT →</span></a>
+      <a class="feat" href="https://www.canva.com" target="_blank" rel="noopener"><b>Canva — Easy design</b><p>Use it to make posters, thumbnails, reels and presentations with AI help — no design skill needed.</p><span>Open Canva →</span></a>
+      <a class="feat" href="https://www.capcut.com" target="_blank" rel="noopener"><b>CapCut — Easy video editing</b><p>Use it to edit Reels and Shorts, add captions automatically and use AI effects. The free version is enough for most people.</p><span>Open CapCut →</span></a>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter-label">Choose a category</div>
+    <div class="pills" id="catPills"></div>
+    <div class="filter-label">Price — Free / Paid / Free trial</div>
+    <div class="pills" id="pricePills">
+      <button class="pill" data-price="all" aria-pressed="true">All prices</button>
+      <button class="pill" data-price="Free" aria-pressed="false">Free</button>
+      <button class="pill" data-price="Free trial" aria-pressed="false">Free trial</button>
+      <button class="pill" data-price="Paid" aria-pressed="false">Paid</button>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <h2>All AI Tools</h2>
+    <span id="resultCount"></span>
+  </div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <b>No tool found</b>
+      <p>Check the spelling or try another word — for example “video”, “image” or “chat”.</p>
+      <button id="resetBtn">Show all tools</button>
+    </div>
+  </main>
+
+  <section>
+    <div class="section-head"><div><h2>How to use this page</h2></div></div>
+    <div class="how">
+      <div><b>1. Pick your job</b><p>Tap a category above — writing, image, video, voice, coding, study and more. Only tools for that job will stay on the page.</p></div>
+      <div><b>2. Read what it does + price</b><p>Every card says in simple English what the tool is used for, and shows Free, Free trial, or Paid so there is no confusion.</p></div>
+      <div><b>3. Tap Visit Tool</b><p>You go straight to that tool’s official website. Sign up there and start using it — no need to search on Google.</p></div>
+    </div>
+    <p class="note"><strong>Please note:</strong> These tools belong to other companies, so they do not run inside this page — each one opens on its own official website, where its login and plans work. Prices and free limits can change over time, so always check the final price on the official site.</p>
+  </section>
+
+  <footer>
+    AI Tools Directory — Popular AI tools from around the world in one place, with what each tool does, its price type, and a direct link to its official site.
+  </footer>
+</div>
+
+<script>
+var TOOLS = [
+  // ---- Chatbot & Search ----
+  {name:"ChatGPT", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan adds more power.", url:"https://chatgpt.com", color:"#0f766e", desc:"Use it to ask questions, write essays and emails, get ideas, understand photos, and get help with coding and maths.", best:"Everyday questions, writing, study and ideas"},
+  {name:"Claude", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan adds more use.", url:"https://claude.ai", color:"#b45309", desc:"Use it to read long documents, write clear text, summarise files, and get careful, detailed answers.", best:"Long documents, reports and clear writing"},
+  {name:"Google Gemini", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan adds more features.", url:"https://gemini.google.com", color:"#1d4ed8", desc:"Use it to ask questions, search with AI, understand photos and videos, and work with Gmail and Google Docs.", best:"Search, photos and Google apps"},
+  {name:"Microsoft Copilot", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan for Office adds more.", url:"https://copilot.microsoft.com", color:"#0369a1", desc:"Use it to ask questions, write text, make images, and get AI help inside Windows, Word and Excel.", best:"Windows and Office users"},
+  {name:"Perplexity", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan adds deeper search.", url:"https://www.perplexity.ai", color:"#164e63", desc:"Use it to search the internet with AI. It gives you a clear answer and also shows the website links it used.", best:"Research and finding correct information"},
+  {name:"Grok", cat:"Chatbot", price:"Free", note:"Free use with limits. Paid plan removes limits.", url:"https://grok.com", color:"#111827", desc:"Use it to ask questions about latest news and trends, chat, and create AI images.", best:"Latest news and social media trends"},
+  {name:"DeepSeek", cat:"Chatbot", price:"Free", note:"Free to use.", url:"https://chat.deepseek.com", color:"#334155", desc:"Use it to chat, solve maths, write code, and get fast answers — completely free.", best:"Free help for coding and maths"},
+  {name:"Meta AI", cat:"Chatbot", price:"Free", note:"Free to use.", url:"https://www.meta.ai", color:"#1d4ed8", desc:"Use it to chat, ask questions, get ideas, and create images. It also works inside WhatsApp, Instagram and Facebook.", best:"Chat inside WhatsApp and Instagram"},
+  {name:"Mistral Le Chat", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan adds more.", url:"https://chat.mistral.ai", color:"#9a3412", desc:"Use it to chat, write text, understand documents, and get fast answers from a European AI model.", best:"Fast chat and document help"},
+  {name:"Poe", cat:"Chatbot", price:"Free", note:"Free plan available. Paid plan unlocks all models.", url:"https://poe.com", color:"#7c2d12", desc:"Use it to try many AI chatbots — like ChatGPT, Claude and Gemini — in one single app.", best:"Trying many AI chatbots in one place"},
+  {name:"HuggingChat", cat:"Chatbot", price:"Free", note:"Free to use.", url:"https://huggingface.co/chat", color:"#92400e", desc:"Use it to chat with free, open AI models and test new models made by the community.", best:"Free and open AI models"},
+
+  // ---- Writing ----
+  {name:"Grammarly", cat:"Writing", price:"Free", note:"Free plan available. Paid plan adds full checks.", url:"https://www.grammarly.com", color:"#15803d", desc:"Use it to fix English grammar, spelling and tone in emails, posts and documents so you make no mistakes.", best:"Correct English writing"},
+  {name:"QuillBot", cat:"Writing", price:"Free", note:"Free plan available. Paid plan removes limits.", url:"https://quillbot.com", color:"#0e7490", desc:"Use it to rewrite sentences in different words, make short summaries, and check grammar.", best:"Rewriting essays and notes in your own words"},
+  {name:"Wordtune", cat:"Writing", price:"Free", note:"Free plan available. Paid plan adds more rewrites.", url:"https://www.wordtune.com", color:"#6d28d9", desc:"Use it to rewrite your sentences in a better, clearer or more formal way.", best:"Making your English sentences better"},
+  {name:"Jasper", cat:"Writing", price:"Free trial", note:"Free trial available, then paid.", url:"https://www.jasper.ai", color:"#9a3412", desc:"Use it to write blogs, ads, social media posts and marketing text for a business.", best:"Business and marketing writing"},
+  {name:"Copy.ai", cat:"Writing", price:"Free", note:"Free plan available. Paid plan adds more words.", url:"https://www.copy.ai", color:"#1e40af", desc:"Use it to write ad lines, product descriptions and sales text quickly.", best:"Ads and product descriptions"},
+  {name:"Writesonic", cat:"Writing", price:"Free", note:"Free trial / free words available, then paid.", url:"https://writesonic.com", color:"#065f46", desc:"Use it to write blogs, articles and website content that can rank on Google.", best:"Blogs and website articles"},
+  {name:"Rytr", cat:"Writing", price:"Free", note:"Free plan available. Paid plan adds more words.", url:"https://rytr.me", color:"#0f766e", desc:"Use it to write short text — emails, captions, product lines and ideas — at a low cost.", best:"Cheap and fast short writing"},
+  {name:"Notion AI", cat:"Writing", price:"Paid", note:"Paid add-on inside Notion.", url:"https://www.notion.com/product/ai", color:"#111827", desc:"Use it inside Notion to summarise notes, write text, translate, and make to-do lists from your notes.", best:"Notes, summaries and to-do lists in Notion"},
+
+  // ---- Image ----
+  {name:"Midjourney", cat:"Image", price:"Paid", note:"Paid only. No free plan.", url:"https://www.midjourney.com", color:"#1e293b", desc:"Use it to create very beautiful, artistic AI images and posters from a simple text line.", best:"Best quality art and poster images"},
+  {name:"Leonardo AI", cat:"Image", price:"Free", note:"Free daily credits available. Paid plan adds more.", url:"https://leonardo.ai", color:"#6d28d9", desc:"Use it to create AI images for games, posters, designs and social media, with free credits every day.", best:"Daily free AI images"},
+  {name:"Ideogram", cat:"Image", price:"Free", note:"Free plan available. Paid plan adds more images.", url:"https://ideogram.ai", color:"#0f766e", desc:"Use it to create images that have correct text written inside them — best for posters and thumbnails.", best:"Posters and thumbnails with text"},
+  {name:"Adobe Firefly", cat:"Image", price:"Free", note:"Free credits available. Paid plan adds more.", url:"https://firefly.adobe.com", color:"#b91c1c", desc:"Use it to create and edit images safely for business work. It also works with Photoshop.", best:"Safe images for professional work"},
+  {name:"Canva AI", cat:"Image", price:"Free", note:"Free plan available. Paid plan adds premium tools.", url:"https://www.canva.com", color:"#0891b2", desc:"Use it to create images, remove backgrounds, and design posters, thumbnails and posts in one app.", best:"Easy social media design"},
+  {name:"Remove.bg", cat:"Image", price:"Free", note:"Free for small images. Paid for full quality.", url:"https://www.remove.bg", color:"#334155", desc:"Use it to remove the background from any photo in one click.", best:"Removing a photo background"},
+  {name:"Microsoft Designer", cat:"Image", price:"Free", note:"Free with a Microsoft account.", url:"https://designer.microsoft.com", color:"#0369a1", desc:"Use it to create AI images and simple designs for free with your Microsoft account.", best:"Starting design for free"},
+  {name:"Playground AI", cat:"Image", price:"Free", note:"Free plan available. Paid plan adds more images.", url:"https://playground.com", color:"#9d174d", desc:"Use it to create and edit AI images and mix your photo with AI art.", best:"Fun image creation and editing"},
+  {name:"NightCafe", cat:"Image", price:"Free", note:"Free daily credits available. Paid plan adds more.", url:"https://creator.nightcafe.studio", color:"#312e81", desc:"Use it to create AI art in many styles and join daily art challenges.", best:"AI art in many styles"},
+  {name:"Recraft", cat:"Image", price:"Free", note:"Free plan available. Paid plan adds more.", url:"https://www.recraft.ai", color:"#b91c1c", desc:"Use it to create logos, icons, illustrations and images made for designers and brands.", best:"Logos, icons and brand images"},
+
+  // ---- Video ----
+  {name:"Runway", cat:"Video", price:"Free", note:"Free credits available. Paid plan adds more video.", url:"https://runwayml.com", color:"#111827", desc:"Use it to turn a text line or a photo into a video, and to edit videos with AI tools.", best:"Professional AI video creation"},
+  {name:"Sora", cat:"Video", price:"Paid", note:"Paid — needs a ChatGPT paid plan.", url:"https://sora.chatgpt.com", color:"#0f766e", desc:"Use it to turn a written scene into a realistic video clip.", best:"Realistic AI video scenes"},
+  {name:"Kling AI", cat:"Video", price:"Free", note:"Free credits available. Paid plan adds more video.", url:"https://klingai.com", color:"#7c3aed", desc:"Use it to create long, smooth AI videos from text or from a photo.", best:"Free AI video to try first"},
+  {name:"Luma Dream Machine", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds more video.", url:"https://lumalabs.ai/dream-machine", color:"#0e7490", desc:"Use it to turn a photo into a moving video, or create a new video from text.", best:"Turning a photo into a video"},
+  {name:"Hailuo AI (MiniMax)", cat:"Video", price:"Free", note:"Free credits available. Paid plan adds more.", url:"https://hailuoai.video", color:"#065f46", desc:"Use it to create short, high-quality AI videos from text or a photo.", best:"Short high-quality AI videos"},
+  {name:"HeyGen", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds more videos.", url:"https://www.heygen.com", color:"#1d4ed8", desc:"Use it to make a video of a digital person (avatar) speaking your text — no camera needed.", best:"Talking avatar videos without a camera"},
+  {name:"Synthesia", cat:"Video", price:"Free trial", note:"Free demo video available, then paid.", url:"https://www.synthesia.io", color:"#065f46", desc:"Use it to make professional training and business videos with an AI presenter speaking your script.", best:"Business and training videos"},
+  {name:"CapCut", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds premium effects.", url:"https://www.capcut.com", color:"#111827", desc:"Use it to edit Reels and Shorts, add captions automatically, remove backgrounds, and use AI effects.", best:"Reels and Shorts editing on phone"},
+  {name:"InVideo AI", cat:"Video", price:"Free", note:"Free plan available with watermark. Paid removes it.", url:"https://invideo.io", color:"#9a3412", desc:"Use it to turn one text idea into a full video with voice, clips and music — good for YouTube.", best:"Making a full YouTube video from one idea"},
+  {name:"VEED", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds more tools.", url:"https://www.veed.io", color:"#312e81", desc:"Use it to edit videos online, add subtitles automatically, and record your screen.", best:"Online video editing and subtitles"},
+  {name:"Opus Clip", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds more clips.", url:"https://www.opus.pro", color:"#111827", desc:"Use it to cut one long video into many short viral clips for Reels and Shorts, automatically.", best:"Turning long videos into Shorts"},
+  {name:"Pika", cat:"Video", price:"Free", note:"Free plan available. Paid plan adds more video.", url:"https://pika.art", color:"#9d174d", desc:"Use it to add fun AI effects to photos and videos — like fire, flowers or cartoon style.", best:"Fun and creative video effects"},
+
+  // ---- Voice & Music ----
+  {name:"ElevenLabs", cat:"Voice & Music", price:"Free", note:"Free plan available. Paid plan adds more voice time.", url:"https://elevenlabs.io", color:"#111827", desc:"Use it to turn written text into a very real human-like voice, and to copy a voice for videos.", best:"Best voiceover for videos"},
+  {name:"Suno", cat:"Voice & Music", price:"Free", note:"Free daily songs available. Paid plan adds more.", url:"https://suno.com", color:"#b45309", desc:"Use it to create a full song — with singing voice and music — from one simple text line.", best:"Creating AI songs"},
+  {name:"Udio", cat:"Voice & Music", price:"Free", note:"Free plan available. Paid plan adds more songs.", url:"https://www.udio.com", color:"#1e40af", desc:"Use it to create songs and music in any style, like pop, folk or electronic.", best:"Creating AI music in any style"},
+  {name:"Murf AI", cat:"Voice & Music", price:"Free trial", note:"Free trial available, then paid.", url:"https://murf.ai", color:"#0f766e", desc:"Use it to make clean, professional voiceovers for presentations, ads and videos in many voices.", best:"Professional voiceovers"},
+  {name:"PlayHT", cat:"Voice & Music", price:"Free", note:"Free plan available. Paid plan adds more voice time.", url:"https://play.ht", color:"#065f46", desc:"Use it to turn text into natural speech and create voiceovers for podcasts and videos.", best:"Text to speech for podcasts"},
+  {name:"Speechify", cat:"Voice & Music", price:"Free", note:"Free plan available. Paid plan adds better voices.", url:"https://speechify.com", color:"#312e81", desc:"Use it to listen to any text, PDF or book read aloud in a natural voice.", best:"Listening to books and PDFs"},
+  {name:"Descript", cat:"Voice & Music", price:"Free", note:"Free plan available. Paid plan adds more hours.", url:"https://www.descript.com", color:"#334155", desc:"Use it to edit audio and video by editing the text — delete a word in the text and it is cut from the video.", best:"Podcast and video audio editing"},
+
+  // ---- Coding ----
+  {name:"GitHub Copilot", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more power.", url:"https://github.com/features/copilot", color:"#111827", desc:"Use it to get AI help while you write code — it suggests the next lines and fixes errors.", best:"Daily help for programmers"},
+  {name:"Cursor", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more use.", url:"https://www.cursor.com", color:"#0f172a", desc:"Use it to build websites and apps by telling the AI editor what you want in simple words.", best:"Building apps and websites with AI"},
+  {name:"Windsurf", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more use.", url:"https://windsurf.com", color:"#0e7490", desc:"Use it as an AI code editor that writes and fixes code with you.", best:"AI code editor with a good free plan"},
+  {name:"Replit", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more power.", url:"https://replit.com", color:"#b45309", desc:"Use it to write code and build apps directly in your browser — nothing to install.", best:"Coding with no setup"},
+  {name:"v0 by Vercel", cat:"Coding", price:"Free", note:"Free credits available. Paid plan adds more.", url:"https://v0.dev", color:"#111827", desc:"Use it to describe a web page design and get ready website code for it.", best:"Turning a design idea into website code"},
+  {name:"Bolt.new", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more use.", url:"https://bolt.new", color:"#7c2d12", desc:"Use it to describe an app in chat and get a working web app that goes live.", best:"Making a quick app prototype"},
+  {name:"Lovable", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds more use.", url:"https://lovable.dev", color:"#9d174d", desc:"Use it to build a full website or app by chatting — no coding knowledge needed.", best:"Building an app without coding"},
+  {name:"Tabnine", cat:"Coding", price:"Free", note:"Free plan available. Paid plan adds private AI.", url:"https://www.tabnine.com", color:"#334155", desc:"Use it to complete your code faster with private AI suggestions inside your editor.", best:"Private code completion"},
+
+  // ---- Design ----
+  {name:"Gamma", cat:"Design", price:"Free", note:"Free credits available. Paid plan adds more.", url:"https://gamma.app", color:"#6d28d9", desc:"Use it to turn a topic into a beautiful presentation or document automatically.", best:"Making presentations quickly"},
+  {name:"Figma", cat:"Design", price:"Free", note:"Free plan available. Paid plan adds team tools.", url:"https://www.figma.com", color:"#111827", desc:"Use it to design apps and websites, now with AI tools to help you design faster.", best:"App and website design"},
+  {name:"Framer", cat:"Design", price:"Free", note:"Free plan available. Paid plan removes limits.", url:"https://www.framer.com", color:"#1d4ed8", desc:"Use it to build a beautiful website with AI help and publish it live — no coding needed.", best:"Building a website without coding"},
+  {name:"Uizard", cat:"Design", price:"Free", note:"Free plan available. Paid plan adds more projects.", url:"https://uizard.io", color:"#065f46", desc:"Use it to turn a text idea or a photo of a drawing into an app design.", best:"Quick app design ideas"},
+  {name:"Looka", cat:"Design", price:"Paid", note:"Paid — you pay to download your logo files.", url:"https://looka.com", color:"#9a3412", desc:"Use it to create a logo and full brand design for your business or shop.", best:"Logo and brand for a new business"},
+
+  // ---- Business ----
+  {name:"Otter.ai", cat:"Business", price:"Free", note:"Free plan available. Paid plan adds more meetings.", url:"https://otter.ai", color:"#065f46", desc:"Use it to turn meeting speech into written notes and a short summary automatically.", best:"Automatic meeting notes"},
+  {name:"Fireflies.ai", cat:"Business", price:"Free", note:"Free plan available. Paid plan adds more meetings.", url:"https://fireflies.ai", color:"#9a3412", desc:"Use it to record online meetings, get the full text, summary and action points for your team.", best:"Meeting records for teams"},
+  {name:"tl;dv", cat:"Business", price:"Free", note:"Free plan available. Paid plan adds more features.", url:"https://tldv.io", color:"#312e81", desc:"Use it to record Zoom and Google Meet calls and get notes, clips and summaries.", best:"Recording and summarising calls"},
+  {name:"Zapier", cat:"Business", price:"Free", note:"Free plan available. Paid plan adds more automation.", url:"https://zapier.com", color:"#b45309", desc:"Use it to make your apps work together automatically — for example, save a form reply into a sheet without manual work.", best:"Automating daily repeat work"},
+  {name:"Motion", cat:"Business", price:"Free trial", note:"Free trial available, then paid.", url:"https://www.usemotion.com", color:"#1e293b", desc:"Use it to plan your day automatically — it arranges your tasks and meetings in your calendar by itself.", best:"Automatic daily planning"},
+
+  // ---- Study ----
+  {name:"Khan Academy — Khanmigo", cat:"Study", price:"Free", note:"Khan Academy is free. Khanmigo AI tutor may need a plan in some places.", url:"https://www.khanacademy.org", color:"#15803d", desc:"Use it to learn school and college subjects with an AI tutor that explains step by step instead of only giving the answer.", best:"School and college learning"},
+  {name:"Duolingo", cat:"Study", price:"Free", note:"Free plan available. Paid plan removes ads and limits.", url:"https://www.duolingo.com", color:"#16a34a", desc:"Use it to learn English and other languages like a game, with short daily lessons and AI practice.", best:"Learning English and other languages"},
+  {name:"Photomath", cat:"Study", price:"Free", note:"Free plan available. Paid plan adds deeper steps.", url:"https://photomath.com", color:"#b91c1c", desc:"Use it to take a photo of a maths problem and get the full step-by-step solution.", best:"Maths homework help"},
+  {name:"Quizlet", cat:"Study", price:"Free", note:"Free plan available. Paid plan adds AI study tools.", url:"https://quizlet.com", color:"#312e81", desc:"Use it to make flashcards and practice tests from your notes so you can remember answers fast.", best:"Flashcards and exam practice"},
+  {name:"WolframAlpha", cat:"Study", price:"Free", note:"Free answers available. Paid plan adds step-by-step for all.", url:"https://www.wolframalpha.com", color:"#9a3412", desc:"Use it to solve maths and science problems and get correct, checked answers with steps.", best:"Maths and science answers"}
+];
+
+var CATS = ["All","Chatbot","Writing","Image","Video","Voice & Music","Coding","Design","Business","Study"];
+var state = {cat:"All", price:"all", q:""};
+
+function initials(name){
+  var clean = name.replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);
+  if(clean.length===1) return clean[0].slice(0,2).toUpperCase();
+  return (clean[0][0]+clean[1][0]).toUpperCase();
+}
+function badgeClass(p){ return p==="Free" ? "free" : (p==="Paid" ? "paid" : "trial"); }
+
+function renderCats(){
+  var el = document.getElementById("catPills");
+  el.innerHTML = CATS.map(function(c){
+    var n = c==="All" ? TOOLS.length : TOOLS.filter(function(t){return t.cat===c}).length;
+    return '<button class="pill" data-cat="'+c+'" aria-pressed="'+(state.cat===c)+'">'+c+' <small>'+n+'</small></button>';
+  }).join("");
+  el.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ state.cat=b.getAttribute("data-cat"); renderCats(); render(); });
+  });
+}
+function render(){
+  var q = state.q.toLowerCase().trim();
+  var list = TOOLS.filter(function(t){
+    if(state.cat!=="All" && t.cat!==state.cat) return false;
+    if(state.price!=="all" && t.price!==state.price) return false;
+    if(q){
+      var hay = (t.name+" "+t.cat+" "+t.desc+" "+t.best+" "+t.price).toLowerCase();
+      var words = q.split(/\s+/);
+      var ok = words.some(function(w){ return hay.indexOf(w)>-1; });
+      if(!ok) return false;
+      if(words.length===1 && hay.indexOf(words[0])===-1) return false;
+    }
+    return true;
+  });
+  var grid = document.getElementById("grid");
+  grid.innerHTML = list.map(function(t){
+    return '<article class="card">'
+      +'<div class="card-top"><div class="avatar" style="background:'+t.color+'">'+initials(t.name)+'</div>'
+      +'<div><div class="cat">'+t.cat+'</div><h3><a href="'+t.url+'" target="_blank" rel="noopener">'+t.name+'</a></h3></div></div>'
+      +'<div><div class="used">What it is used for</div><p class="desc">'+t.desc+'</p></div>'
+      +'<div class="best"><b>Best for</b>'+t.best+'</div>'
+      +'<p class="price-note">'+t.note+'</p>'
+      +'<div class="card-foot"><span class="badge '+badgeClass(t.price)+'">'+t.price+'</span>'
+      +'<a class="visit" href="'+t.url+'" target="_blank" rel="noopener">Visit Tool →</a></div>'
+      +'</article>';
+  }).join("");
+  document.getElementById("resultCount").textContent = list.length + " tools found";
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  grid.style.display = list.length ? "grid" : "none";
+}
+
+document.getElementById("statTotal").textContent = TOOLS.length;
+document.getElementById("statFree").textContent = TOOLS.filter(function(t){return t.price==="Free"}).length;
+document.getElementById("badgeText").textContent = TOOLS.length + " popular AI tools • Direct links • No searching needed";
+document.getElementById("searchInput").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+document.getElementById("clearBtn").addEventListener("click", function(){ state.q=""; document.getElementById("searchInput").value=""; render(); });
+document.getElementById("resetBtn").addEventListener("click", function(){ state={cat:"All",price:"all",q:""}; document.getElementById("searchInput").value=""; document.querySelectorAll("#pricePills .pill").forEach(function(p,i){ p.setAttribute("aria-pressed", i===0 ? "true":"false"); }); renderCats(); render(); });
+document.querySelectorAll("#pricePills .pill").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#pricePills .pill").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true"); state.price = b.getAttribute("data-price"); render();
+  });
+});
+document.querySelectorAll(".quick button").forEach(function(b){
+  b.addEventListener("click", function(){ state.q = b.getAttribute("data-q"); document.getElementById("searchInput").value = b.textContent; render(); });
+});
+
+renderCats(); render();
+</script>
+</body>
+</html>
